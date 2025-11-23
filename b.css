@@ -1,0 +1,348 @@
+/* ========== TOP SECTION WITH LOGO & BUTTONS ========== */
+.top-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 10px 4px;
+}
+
+.logo {
+    width: 160px;
+    height: auto;
+    display: block;
+}
+
+.button-group {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.get-started-btn,
+.sign-up-btn {
+    background: #B5A8D5;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.get-started-btn:hover,
+.sign-up-btn:hover {
+    background: #A091C0;
+    transform: translateY(-2px);
+}
+
+/* ========== INTRO SECTION (HEADING) ========== */
+.intro-section,
+.guide-section {
+    margin-top: 100px;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: 32px;
+    color: #4B3D77;
+    text-align: center;
+    position: relative;
+}
+
+h1::before,
+h1::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 50px;
+    height: 2px;
+    background-color: #6c4dbd;
+}
+
+h1::before {
+    left: 30%;
+}
+
+h1::after {
+    right: 30%;
+}
+
+/* ========== SCANNER SECTION ========== */
+.scanner-container {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    margin: 30px auto;
+    background: #fff;
+    border: 2px solid #ccc;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    z-index: 1;
+}
+
+.paper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    top: 15px;
+}
+
+.scanner-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to center, rgb(185, 167, 233), rgba(181, 168, 213, 0.3), rgba(181, 168, 213, 0.1));
+    border: 4px solid #b5a8d5;
+    box-shadow: 0 0 15px rgba(181, 168, 213, 0.5);
+    backdrop-filter: blur(5px);
+    animation: scanMove 5s linear infinite;
+}
+
+.scanned-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: rgba(0, 0, 0, 0.1);
+    animation: revealScan 5s linear infinite;
+}
+
+@keyframes scanMove {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+@keyframes revealScan {
+    0% { height: 0; }
+    100% { height: 100%; }
+}
+
+/* ========== SIGNUP MODAL ========== */
+.signup-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-modal-content {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(250, 248, 248, 0.2);
+}
+
+.signup-modal input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #B5A8D5;
+    border-radius: 5px;
+}
+
+.signup-modal a {
+    color: #0077b5;
+    text-decoration: none;
+}
+
+.signup-modal a:hover {
+    text-decoration: underline;
+}
+
+.signup-modal small {
+    font-size: 12px;
+    color: #888;
+}
+
+.signup-modal div {
+    margin-top: 15px;
+}
+
+.signup-modal a img {
+    width: 20px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+/* ========== FLOATING BUTTONS SECTION ========== */
+.floating-buttons {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+}
+
+.floating-btn {
+    background-color: #B5A8D5;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+}
+
+.floating-btn:hover {
+    background-color: #A091C0;
+    transform: scale(1.05);
+}
+
+.floating-btn::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #4B3D77;
+    color: white;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.floating-btn:hover::after {
+    display: block;
+    opacity: 1;
+}
+
+/* ======= FULLSCREEN PAGE ======= */
+.fullscreen-page {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.page-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    width: 40px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+}
+
+.close-page {
+    background: #B5A8D5;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.close-page:hover {
+    background: #A091C0;
+}
+/* ========== GUIDE SECTION ========== */
+/* ========== GUIDE SECTION ========== */
+.guide-section {
+    background: #f4f4f9;
+    padding: 50px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.guide-section h1 {
+    font-size: 28px;
+    color: #4B3D77;
+    text-align: center;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.guide-section h1::before,
+.guide-section h1::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 50px;  /* Adjust the length of the lines */
+    height: 2px;  /* Thickness of the lines */
+    background-color: #6c4dbd;  /* Purple color */
+}
+
+.guide-section h1::before {
+    left: 3%;  /* Adjust distance from the text */
+}
+
+.guide-section h1::after {
+    right: 3%;  /* Adjust distance from the text */
+}
+
+.guide-section p {
+    font-size: 16px;
+    color: #6c6c6c;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+#getStartedContent {
+    background-color: #f0f0f0;
+    padding: 20px;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+}
+/* Modal Overlay */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); /* Shadow effect */
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    max-width: 1000px;
+    width: 80%;
+    text-align: left;
+}

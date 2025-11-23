@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="b.css">
+</head>
+<body>
+
+    <!-- ================= TOP HEADER SECTION ================= -->
+<div class="top-section">
+    <!-- Logo on the left -->
+    <a href="javascript:void(0);" class="logo-link" onclick="refreshPage()">
+        <img src="ryzer.png" alt="Resume Analyzer logo" class="logo">
+    </a>
+
+    <!-- Buttons on the right -->
+    <div class="button-group">
+
+       <!-- Get Started Button -->
+<div class="button-group">
+    <a href="javascript:void(0);" class="get-started-btn" onclick="showModal()">Get Started</a>
+</div>
+
+<!-- Modal Overlay and Content -->
+<div id="getStartedModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h2 style="color: #B5A8D5;">How to Use Resume Analyzer</h2>
+        <p>Welcome to the Resume Analyzer tool! Here’s how you can get the most out of this tool:</p>
+        <ul>
+            <li><strong>Upload Your Resume:</strong> Simply click on the 'Analyze' button to upload your resume for analysis.</li>
+            <li><strong>Get Instant Insights:</strong> Once your resume is uploaded, the tool will scan it and give feedback on how to improve it.</li>
+            <li><strong>Ask Questions:</strong> Have doubts about your resume? Ask questions and get personalized answers from our AI.</li>
+            <li><strong>Explore Templates:</strong> Check out the template gallery to choose and modify resume templates.</li>
+        </ul>This platform helps you scan and improve your resume. Start by uploading or creating your resume now!</p>
+    </div>
+</div>
+
+        <a href="#" class="sign-up-btn">Sign Up</a>
+    </div>
+</div>
+
+    <!-- ================= HEADING SECTION ================= -->
+    <section class="intro-section">
+        <h1>Welcome to Resume Analyzer</h1>
+        <p>Upload your resume and get instant insights and suggestions to improve it!</p>
+    </section>
+
+    <!-- ================= SCANNER SECTION ================= -->
+    <div class="scanner-container">
+        <div class="paper">
+            <img src="Modern Professional CV Resume.png" alt="Paper being scanned">
+        </div>
+        <div class="scanner-bar"></div>
+        <div class="scanned-area"></div>
+    </div>
+
+    <!-- ================= SIGNUP MODAL ================= -->
+    <div class="signup-modal" id="signupModal">
+        <div class="signup-modal-content">
+            <h2 style="color: #B5A8D5;">Sign Up</h2>
+            <form id="signupForm">
+                <input type="text" placeholder="Enter Name" id="name" required>
+                <input type="email" placeholder="Enter Email" id="email" required>
+                <div><small>Other sign-in options</small></div>
+                <div>
+                    <a href="google.jpg" target="_blank">
+                        <img src="google.png" alt="Google Logo">
+                    </a>
+                </div>
+                <div>
+                    <a href="linkedin.jpg" target="_blank">
+                        <img src="linkedin.png" alt="LinkedIn Logo"> 
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript file -->
+    <script src="c.js"></script>
+
+    <!-- ===== Floating Buttons ===== -->
+    <div class="floating-buttons">
+        <button class="floating-btn" id="createBtn" data-label="Create">ᝰ.ᐟ </button>
+        <button class="floating-btn" id="analyzeBtn" data-label="Analyze">⛶ </button>
+        <button class="floating-btn" id="templateBtn" data-label="Templates">🗁</button>
+    </div>
+
+    <!-- ===== Fullscreen Pages (Initially Hidden) ===== -->
+    <div class="fullscreen-page" id="createPage">
+        <div class="page-content">
+            <h1>Create Page</h1>
+            <p>// Add Create page content here</p>
+            <button class="close-page">Close</button>
+        </div>
+    </div>
+
+    <div class="fullscreen-page" id="analyzePage">
+        <div class="page-content">
+            <h1>Analyze Page</h1>
+            <p>// Add Analyze page content here</p>
+            <button class="close-page">Close</button>
+        </div>
+    </div>
+
+    <div class="fullscreen-page" id="templatePage">
+        <div class="page-content">
+            <h1>Template Gallery</h1>
+            <p>// Add Template page content here</p>
+            <button class="close-page">Close</button>
+        </div>
+    </div>
+
+    <!-- Guide Section -->
+    <section class="guide-section">
+        <h1>Use this tool to make precise resumes and ask any query related to your resume, and the AI will answer!!</h1>
+        <p>Click on the Get started button to know how to use this tool effectively!</p>
+    </section>
+</body>
+</html>

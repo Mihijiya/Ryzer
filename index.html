@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Header Section -->
+    <div class="top-section">
+        <a href="javascript:void(0);" class="logo-link" onclick="refreshPage()">
+            <img src="ryzer.png" alt="Resume Analyzer logo" class="logo">
+        </a>
+        <div class="button-group">
+            <a href="javascript:void(0);" class="get-started-btn" onclick="showModal('getStartedModal')">Get Started</a>
+            <a href="javascript:void(0);" class="sign-up-btn" id="signUpButton">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="intro-section">
+        <h1>Welcome to Resume Analyzer</h1>
+        <p>Upload your resume and get instant insights and suggestions to improve it!</p>
+    </section>
+
+    <div class="scanner-container">
+        <div class="paper">
+            <img src="Modern Professional CV Resume.png" alt="Paper being scanned">
+        </div>
+        <div class="scanner-bar"></div>
+        <div class="scanned-area"></div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons">
+        <button class="floating-btn" id="analyzeBtn" data-label="Analyze">⛶</button>
+    </div>
+
+    <!-- Get Started Modal -->
+    <div id="getStartedModal" class="modal-overlay get-started-modal" onclick="closeModal('getStartedModal')">
+        <div class="get-started-content" onclick="event.stopPropagation()">
+            <h2 style="color: #B5A8D5;">How to Use Resume Analyzer</h2>
+            <p>Welcome to the Resume Analyzer tool! Here's how you can get the most out of this tool:</p>
+            <ul>
+                <li><strong>Upload Your Resume:</strong> Click the Analyze button to upload your resume</li>
+                <li><strong>Get Insights:</strong> Receive feedback on how to improve your resume</li>
+                <li><strong>Ask Questions:</strong> Get personalized answers about your resume</li>
+                <li><strong>Explore Templates:</strong> Choose from professional templates</li>
+            </ul>
+            <button class="close-btn" onclick="closeModal('getStartedModal')">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal-overlay signup-modal" onclick="closeModal('signupModal')">
+        <div class="signup-modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create Your Account</h2>
+            <div id="signupStatus" class="status-message"></div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password (min 8 chars)" required minlength="8">
+                    <i class="fas fa-eye toggle-password" onclick="togglePasswordVisibility()"></i>
+                </div>
+                <button type="submit" class="signup-submit-btn" id="signupSubmitBtn">Create Account</button>
+                <div class="divider">or continue with</div>
+                <div class="social-login">
+                    <button type="button" class="social-btn google" onclick="signInWithGoogle()">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn linkedin" onclick="signInWithLinkedIn()">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </button>
+                </div>
+                <p class="login-link">Already have an account? <a href="#" onclick="showLoginModal()">Log in</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Analysis Page -->
+    <div class="fullscreen-page" id="analyzePage">
+        <div class="page-content">
+            <h1>Resume Analysis</h1>
+            <div class="upload-container">
+                <input type="file" id="resumeUpload" accept=".pdf,.docx" style="display:none">
+                <button class="upload-btn" onclick="document.getElementById('resumeUpload').click()">Select Resume</button>
+                <button class="analyze-btn" id="uploadBtn">Upload</button>
+            </div>
+            <p id="uploadStatus"></p>
+            
+            <div class="qna-container">
+                <input type="text" id="questionInput" placeholder="Ask about your resume...">
+                <button class="ask-btn" id="questionSubmitBtn">Ask</button>
+            </div>
+            
+            <button class="full-analysis-btn" id="analyzeSubmitBtn">Full Analysis</button>
+            
+            <div id="answerDisplay"></div>
+            
+            <button class="close-page" onclick="closePage('analyzePage')">Close</button>
+        </div>
+    </div>
+
+    <!-- Guide Section -->
+    <section class="guide-section">
+        <h1>Use this tool to make precise resumes and ask any query related to your resume, and the AI will answer!!</h1>
+        <p>Click on the Get started button to know how to use this tool effectively!</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
